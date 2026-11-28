@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Dimensions,
   Image,
   ImageSource,
   ScrollView,
+  ScrollViewInstance,
   SectionList,
   StyleSheet,
   Text,
@@ -36,6 +37,8 @@ import { Dish } from "@/data/restaurant_menu";
 
 const { width: windowWidth } = Dimensions.get("window");
 const IMAGE_HEIGHT = 300;
+const STICKY_THRESHOLD_START = 260;
+const STICKY_THRESHOLD_END = 320;
 
 const AnimatedSectionList = Animated.createAnimatedComponent(SectionList<Dish>);
 
@@ -46,7 +49,7 @@ const RestaurantDetailModal = () => {
   const [activeCategory, setActiveCategory] = useState(0);
 
   const sectionListRef = useRef<SectionList>(null);
-  const categoryScrollRef = useRef<ScrollView>(null);
+  const categoryScrollRef = useRef<ScrollViewInstance>(null);
 
   const scrollOffset = useSharedValue(0);
 
@@ -104,6 +107,57 @@ const RestaurantDetailModal = () => {
     };
   });
 
+  const stickyTabsStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      scrollOffset.value,
+      [STICKY_THRESHOLD_START, STICKY_THRESHOLD_END],
+      [0, 1],
+      Extrapolation.CLAMP,
+    );
+
+    return {
+      opacity,
+    };
+  });
+
+  const selectCategoryHandler = (index: number) => {
+    setActiveCategory(index);
+    if (sectionListRef.current) {
+      sectionListRef.current.scrollToLocation({
+        sectionIndex: index,
+        itemIndex: 0,
+        animated: true,
+        viewOffset: insets.top + 100,
+      });
+      scrollCategoryTabIntoView(index);
+    }
+  };
+
+  const scrollCategoryTabIntoView = (index: number) => {
+    if (categoryScrollRef.current) {
+      categoryScrollRef.current.scrollTo({
+        x: index * categoryTabWidth - windowWidth / 2 + categoryTabWidth / 2,
+        animated: true,
+      });
+    }
+  };
+
+  const onViewableItemsChanged = useCallback(
+    ({ viewableItems }: any) => {
+      if (viewableItems.length > 0) {
+        const firstVisibleSection = viewableItems[0].section;
+        const sectionIndex = sections.findIndex(
+          (s) => s.title === firstVisibleSection.title,
+        );
+        if (sectionIndex !== -1 && sectionIndex !== activeCategory) {
+          setActiveCategory(sectionIndex);
+          scrollCategoryTabIntoView(sectionIndex);
+        }
+      }
+    },
+    [sections, activeCategory],
+  );
+
   if (!id) {
     return router.push("/(app)/(tabs)/(restaurants)/");
   }
@@ -133,7 +187,46 @@ const RestaurantDetailModal = () => {
 
       <Animated.View style={[styles.whiteOverlay, overlayStyle]} />
 
-      <RestaurantDetailHeader scrollOffset={scrollOffset} />
+      <View style={{ zIndex: 10 }}>
+        <RestaurantDetailHeader scrollOffset={scrollOffset} />
+      </View>
+
+      <Animated.View
+        style={[
+          styles.stickyTabsOverlay,
+          stickyTabsStyle,
+          { top: insets.top + 64 },
+        ]}
+      >
+        <View style={styles.categoryTabsContainer}>
+          <ScrollView
+            horizontal
+            ref={categoryScrollRef}
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.categoryTabs}
+          >
+            {menu.map((category, index) => (
+              <TouchableOpacity
+                key={`stciky-${index}`}
+                style={[
+                  styles.categoryTab,
+                  activeCategory === index && styles.categoryTabActive,
+                ]}
+                onPress={() => selectCategoryHandler(index)}
+              >
+                <Text
+                  style={[
+                    styles.categoryTabText,
+                    activeCategory === index && styles.categoryTabTextActive,
+                  ]}
+                >
+                  {category.category}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        </View>
+      </Animated.View>
 
       <AnimatedSectionList
         ref={sectionListRef}
@@ -142,6 +235,8 @@ const RestaurantDetailModal = () => {
         onScroll={scrollHandler}
         scrollEventThrottle={16}
         stickySectionHeadersEnabled={false}
+
+        onViewableItemsChanged={onViewableItemsChanged}
 
         keyExtractor={(item) => String(item.id)}
         renderItem={({ item }) => <MenuItem dish={item} />}
@@ -222,7 +317,6 @@ const RestaurantDetailModal = () => {
         }
         showsVerticalScrollIndicator={false}
       />
-      {/* <Link href="/(app)/(tabs)/(restaurants)/">asd</Link> */}
     </View>
   );
 };
@@ -345,5 +439,36 @@ const styles = StyleSheet.create({
     width: windowWidth,
     height: IMAGE_HEIGHT,
     backgroundColor: Colors["background"],
+  },
+  stickyTabsOverlay: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    zIndex: 100,
+    backgroundColor: "#fff",
+  },
+  categoryTabsContainer: {
+    boxShadow: "0px 4px 2px -2px rgba(0, 0, 0, 0.1)",
+  },
+  categoryTabs: {
+    paddingTop: 12,
+    paddingHorizontal: 16,
+    gap: 20,
+  },
+  categoryTab: {
+    paddingBottom: 12,
+  },
+  categoryTabActive: {
+    borderBottomWidth: 3,
+    borderBottomColor: Colors["secondary"],
+  },
+  categoryTabText: {
+    fontSize: 15,
+    color: Colors["muted"],
+    fontWeight: "500",
+  },
+  categoryTabTextActive: {
+    color: Colors["secondary"],
+    fontWeight: "600",
   },
 });
