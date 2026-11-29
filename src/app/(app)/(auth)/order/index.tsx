@@ -67,21 +67,20 @@ const OrderScreen = () => {
             <OrderItem key={item.dish.id} item={item} />
           ))}
         </View>
+        {/* RECOMMENDED DISHES */}
+        {recommendedDishes.length > 0 && (
+          <View style={styles.section}>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>Recommended For You</Text>
+            </View>
+            <View style={styles.recommendedGrid}>
+              {recommendedDishes.map((dish) => (
+                <RecommendedDish key={dish.id} dish={dish} />
+              ))}
+            </View>
+          </View>
+        )}
       </ScrollView>
-
-      {/* RECOMMENDED DISHES */}
-      {recommendedDishes.length > 0 && (
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Recommended For You</Text>
-          </View>
-          <View style={styles.recommendedGrid}>
-            {recommendedDishes.map((dish) => (
-              <RecommendedDish key={dish.id} dish={dish} />
-            ))}
-          </View>
-        </View>
-      )}
 
       {/* CHECKOUT BUTTON */}
       <CheckoutButton />

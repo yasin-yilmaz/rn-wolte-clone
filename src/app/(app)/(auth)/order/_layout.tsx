@@ -1,5 +1,3 @@
-import { StyleSheet } from "react-native";
-
 import { Stack } from "expo-router";
 
 const OrderLayout = () => {
@@ -26,5 +24,3 @@ const OrderLayout = () => {
 };
 
 export default OrderLayout;
-
-const styles = StyleSheet.create({});

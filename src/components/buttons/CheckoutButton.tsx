@@ -1,14 +1,13 @@
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import { LinearGradient } from "expo-linear-gradient";
-import { Link, useRouter } from "expo-router";
+import { Link } from "expo-router";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Colors } from "@/constants/theme";
 
 import { useCartStore } from "@/hooks/use-cartstore";
-import { Restaurant } from "@/data/restaurants";
 
 const CheckoutButton = () => {
   const totalItems = useCartStore((state) => state.totalItems);
