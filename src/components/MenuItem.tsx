@@ -12,7 +12,7 @@ type Props = {
 
 const MenuItem = ({ dish }: Props) => {
   return (
-    <Link href={`/(modal)/(menu)/${dish.id}`} asChild>
+    <Link href={`/(modal)/(menu)/${dish.id}`} asChild withAnchor>
       <TouchableOpacity style={styles.container} activeOpacity={0.7}>
         <View style={styles.content}>
           <View style={styles.textContainer}>

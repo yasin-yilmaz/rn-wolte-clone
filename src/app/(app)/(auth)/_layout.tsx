@@ -1,29 +1,65 @@
-import Transition from "react-native-screen-transitions";
-import { BlankStack } from "react-native-screen-transitions/expo-router";
+import { Stack } from "expo-router";
+
+export const unstable_settings = {
+  anchor: "(tabs)",
+};
 
 const AuthLayout = () => {
   return (
-    <BlankStack>
-      <BlankStack.Screen name="(tabs)" />
-      <BlankStack.Screen
+    <Stack>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+
+      <Stack.Screen
         name="(modal)/(restaurant)/[id]"
-        options={Transition.Presets.DraggableCard()}
+        options={{
+          headerShown: false,
+          presentation: "modal",
+          animation: "slide_from_bottom",
+        }}
       />
-      <BlankStack.Screen
+
+      <Stack.Screen
         name="(modal)/locations"
-        options={Transition.Presets.SlideFromTop()}
+        options={{
+          headerShown: false,
+          presentation: "modal",
+          animation: "slide_from_bottom",
+        }}
       />
 
-      <BlankStack.Screen
+      <Stack.Screen
         name="(modal)/filter"
-        options={Transition.Presets.SlideFromTop()}
+        options={{
+          headerShown: false,
+          presentation: "modal",
+          animation: "slide_from_bottom",
+        }}
       />
 
-      <BlankStack.Screen
+      <Stack.Screen
         name="(modal)/map"
-        options={Transition.Presets.SlideFromBottom()}
+        options={{
+          headerShown: false,
+          presentation: "modal",
+          animation: "slide_from_bottom",
+        }}
       />
-    </BlankStack>
+
+      <Stack.Screen
+        name="(modal)/(menu)/[id]"
+        options={{
+          headerShown: false,
+          presentation: "formSheet",
+          title: "",
+          headerShadowVisible: false,
+          sheetAllowedDetents: [1],
+          sheetCornerRadius: 16,
+          contentStyle: {
+            backgroundColor: "white",
+          },
+        }}
+      />
+    </Stack>
   );
 };
 

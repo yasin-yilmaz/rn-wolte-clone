@@ -31,6 +31,7 @@ import { Colors } from "@/constants/theme";
 
 import MenuItem from "@/components/MenuItem";
 import RestaurantDetailHeader from "@/components/RestaurantDetailHeader";
+import ViewOrderButton from "@/components/ViewOrderButton";
 import { useMenu } from "@/hooks/useMenu";
 import { useRestaurant } from "@/hooks/useRestaurants";
 import { Dish } from "@/data/restaurant_menu";
@@ -317,6 +318,7 @@ const RestaurantDetailModal = () => {
         }
         showsVerticalScrollIndicator={false}
       />
+      <ViewOrderButton restaurant={restaurant} />
     </View>
   );
 };

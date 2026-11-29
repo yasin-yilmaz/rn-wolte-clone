@@ -1,4 +1,4 @@
-import { BlankStack } from "react-native-screen-transitions/expo-router";
+import { Stack } from "expo-router";
 
 import useUserStore from "@/hooks/useUserStore";
 
@@ -7,15 +7,15 @@ const RootNav = () => {
   const user = useUserStore((state) => state.user);
 
   return (
-    <BlankStack>
-      <BlankStack.Protected guard={isGuest || !!user}>
-        <BlankStack.Screen name="(auth)" />
-      </BlankStack.Protected>
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Protected guard={isGuest || !!user}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
 
-      <BlankStack.Protected guard={!isGuest && !user}>
-        <BlankStack.Screen name="(public)" />
-      </BlankStack.Protected>
-    </BlankStack>
+      <Stack.Protected guard={!isGuest && !user}>
+        <Stack.Screen name="(public)" />
+      </Stack.Protected>
+    </Stack>
   );
 };
 
