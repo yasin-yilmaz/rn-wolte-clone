@@ -29,9 +29,9 @@ import { Ionicons } from "@expo/vector-icons";
 
 import { Colors } from "@/constants/theme";
 
+import ViewOrderButton from "@/components/buttons/ViewOrderButton";
 import MenuItem from "@/components/MenuItem";
 import RestaurantDetailHeader from "@/components/RestaurantDetailHeader";
-import ViewOrderButton from "@/components/ViewOrderButton";
 import { useMenu } from "@/hooks/useMenu";
 import { useRestaurant } from "@/hooks/useRestaurants";
 import { Dish } from "@/data/restaurant_menu";

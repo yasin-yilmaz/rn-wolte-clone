@@ -59,6 +59,16 @@ const AuthLayout = () => {
           },
         }}
       />
+      <Stack.Screen
+        name="order"
+
+        options={{
+          headerShown: false,
+          presentation: "pageSheet",
+          animation: "slide_from_bottom",
+          title: "Orders",
+        }}
+      />
     </Stack>
   );
 };

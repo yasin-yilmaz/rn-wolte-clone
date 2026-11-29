@@ -1,13 +1,13 @@
 import { StyleSheet, Text, View } from "react-native";
 
-const OrderScreen = () => {
+const CheckoutScreen = () => {
   return (
     <View>
-      <Text>OrderScreen</Text>
+      <Text>checkout</Text>
     </View>
   );
 };
 
-export default OrderScreen;
+export default CheckoutScreen;
 
 const styles = StyleSheet.create({});
