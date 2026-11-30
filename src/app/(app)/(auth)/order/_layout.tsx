@@ -19,6 +19,18 @@ const OrderLayout = () => {
           contentStyle: { backgroundColor: "#fff" },
         }}
       />
+      <Stack.Screen
+        name="schedule"
+        options={{
+          title: "Schedule",
+          headerBackButtonDisplayMode: "minimal",
+          contentStyle: { backgroundColor: "#fff" },
+          presentation: "formSheet",
+          sheetCornerRadius: 24,
+          sheetGrabberVisible: true,
+          sheetAllowedDetents: [0.5],
+        }}
+      />
     </Stack>
   );
 };
